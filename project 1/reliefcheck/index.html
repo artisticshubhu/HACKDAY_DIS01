@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ReliefCheck – Disaster news verification</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- AUTH -->
+<main id="auth" class="auth" hidden>
+  <section class="auth-story">
+    <div class="brand"><span class="mark"></span>ReliefCheck</div>
+    <h1>Check it before you share it.</h1>
+    <p>Submit a disaster report. We compare it with what's already been reported, score its credibility, and show you how sure we are.</p>
+    <div class="sample" aria-hidden="true">
+      <div class="sample-row"><b>Flood water entering Sector 4 shelters</b><span class="chip ok">Likely reliable</span></div>
+      <div class="meter"><i style="width:81%"></i></div>
+      <small>Cites NDMA · has location and time · 2 community confirmations</small>
+      <hr>
+      <div class="sample-row"><b>FORWARD NOW!!! Dam burst, 10,000 dead</b><span class="chip bad">Likely misleading</span></div>
+      <div class="meter"><i class="bad" style="width:12%"></i></div>
+      <small>No source · all caps · "share before deleted"</small>
+    </div>
+  </section>
+
+  <section class="auth-form">
+    <form id="authForm" novalidate>
+      <h2 id="authTitle">Sign in</h2>
+      <p class="muted" id="authSub">Use your account to submit and review reports.</p>
+      <label id="nameWrap" hidden>Full name<input id="name" autocomplete="name"></label>
+      <label>Email<input id="email" type="email" autocomplete="email" required></label>
+      <label>Password<input id="password" type="password" autocomplete="current-password" minlength="6" required></label>
+      <p class="error" id="authError" role="alert"></p>
+      <button class="btn primary" id="authSubmit" type="submit">Sign in</button>
+      <button class="btn" id="googleBtn" type="button">Continue with Google</button>
+      <div class="auth-links">
+        <button type="button" class="link" id="toggleMode">Create an account</button>
+        <button type="button" class="link" id="resetBtn">Forgot password?</button>
+      </div>
+    </form>
+  </section>
+</main>
+
+<!-- APP -->
+<div id="app" hidden>
+  <header class="top">
+    <div class="brand"><span class="mark"></span>ReliefCheck</div>
+    <div class="who"><span id="userName"></span><button class="btn small" id="signOut">Sign out</button></div>
+  </header>
+
+  <div class="wrap">
+    <section class="stats" id="stats" aria-label="Summary"></section>
+
+    <div class="grid">
+      <section class="panel">
+        <h2>Check a report</h2>
+        <form id="reportForm">
+          <label>Headline<input id="title" maxlength="140" required placeholder="What is being reported?"></label>
+          <label>Details<textarea id="text" rows="5" maxlength="3000" required placeholder="Paste the message or describe what was seen, when, and by whom."></textarea></label>
+          <div class="two">
+            <label>Type<select id="type"><option>Flood</option><option>Cyclone</option><option>Earthquake</option><option>Fire</option><option>Landslide</option><option>Heatwave</option><option>Other</option></select></label>
+            <label>Location<input id="location" placeholder="Village, district"></label>
+          </div>
+          <label>Source link (optional)<input id="source" type="url" placeholder="https://"></label>
+          <p class="error" id="formError" role="alert"></p>
+          <button class="btn primary" type="submit" id="submitBtn">Analyse and submit</button>
+        </form>
+        <div id="result" class="result" hidden></div>
+      </section>
+
+      <section class="feed">
+        <div class="filters">
+          <input id="search" type="search" placeholder="Search reports" aria-label="Search reports">
+          <select id="fStatus" aria-label="Filter by status"><option value="">All statuses</option><option>Likely reliable</option><option>Unconfirmed</option><option>Likely misleading</option></select>
+          <select id="fType" aria-label="Filter by type"><option value="">All types</option><option>Flood</option><option>Cyclone</option><option>Earthquake</option><option>Fire</option><option>Landslide</option><option>Heatwave</option><option>Other</option></select>
+        </div>
+        <div id="list"></div>
+      </section>
+    </div>
+  </div>
+</div>
+
+<div id="toast" class="toast" role="status"></div>
+<script type="module" src="app.js"></script>
+</body>
+</html>
